@@ -1,0 +1,73 @@
+.TH HSH 1 "December 2026" "1.0" "Simple Shell manual"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.RI [ file ]
+.SH DESCRIPTION
+.B hsh
+is a simple command interpreter that reads commands from the standard input
+or from a file and executes them. It is a minimal version of
+.BR sh (1).
+.SH INVOCATION
+.TP
+.B Interactive mode
+When the standard input is a terminal,
+.B hsh
+displays the prompt
+.B ($)
+and waits for a command. It exits when the user types
+.B exit
+or presses
+.BR Ctrl+D .
+.TP
+.B Non-interactive mode
+When commands are piped or read from a file,
+.B hsh
+executes them without displaying a prompt.
+.SH COMMAND EXECUTION
+For each command,
+.B hsh
+splits the line into arguments. If the command does not contain a slash, it
+searches for it in the directories listed in the
+.B PATH
+environment variable. It then creates a child process with
+.BR fork (2),
+runs the program with
+.BR execve (2)
+and waits for it to finish with
+.BR wait (2).
+.SH BUILTINS
+.TP
+.B exit
+Exits the shell.
+.TP
+.B env
+Prints the current environment.
+.SH EXAMPLES
+.nf
+$ ./hsh
+($) /bin/ls
+hsh main.c shell.c
+($) ls -l /tmp
+($) exit
+
+$ echo "/bin/ls" | ./hsh
+.fi
+.SH DIAGNOSTICS
+When a command is not found,
+.B hsh
+prints an error in the same format as
+.BR sh (1),
+for example:
+.PP
+.nf
+\&./hsh: 1: qwerty: not found
+.fi
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2)
+.SH AUTHORS
+Dylan Bezamat, Loic Ayrinhac
