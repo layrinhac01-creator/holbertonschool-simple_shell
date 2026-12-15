@@ -10,6 +10,18 @@
 
 extern char **environ;
 
-/* prototypes : a ecrire avec Loic */
+#define PROMPT "($) "
+#define DELIM " \t\r\n"
+
+/* utils.c */
+char **split_line(char *line);
+char *get_env_value(const char *name);
+void print_env(void);
+
+/* path.c */
+char *find_path(char *cmd);
+
+/* exec.c */
+int execute(char **args, char *prog, int count);
 
 #endif /* SHELL_H */
