@@ -1,3 +1,4 @@
 hsh
 *.o
 a.out
+*.swp
